@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The official personal portfolio of David Bada Oluwajuwonlo — computer science student, creative thinker, and aspiring digital creator.">
+  <meta name="author" content="David Bada Oluwajuwonlo">
+  <meta name="theme-color" content="#0b0d12">
+  <meta property="og:title" content="David Bada Oluwajuwonlo | Official Website">
+  <meta property="og:description" content="A little about me, what I create, and what I'm learning.">
+  <title>David Bada Oluwajuwonlo | Official Website</title>
+  <style>
+    :root {
+      --bg: #0b0d12; --panel: #121620; --panel2: #171d29;
+      --text: #f4f5f7; --muted: #a6adbb; --gold: #d7b46a;
+      --line: rgba(255,255,255,.10); --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: radial-gradient(circle at 80% 0%, #20283a 0, transparent 32%), var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); background: rgba(11,13,18,.82); border-bottom: 1px solid var(--line); }
+    nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-weight: 800; letter-spacing: .08em; font-size: .9rem; }
+    .brand span { color: var(--gold); }
+    .navlinks { display:flex; gap:26px; align-items:center; color:var(--muted); font-size:.9rem; }
+    .navlinks a:hover, .navlinks a:focus { color:var(--gold); }
+    .menu { display:none; background:none; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
+    .hero { min-height: 660px; display:grid; align-items:center; padding:90px 0 80px; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.22em; font-size:.75rem; font-weight:700; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.8rem); line-height:1.02; letter-spacing:-.055em; max-width:900px; margin:20px 0; }
+    h1 span { color:var(--gold); }
+    .lead { max-width:650px; color:var(--muted); font-size:1.12rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:32px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 20px; border-radius:999px; font-weight:700; font-size:.92rem; border:1px solid var(--gold); transition:.2s; }
+    .btn.primary { background:var(--gold); color:#111318; }
+    .btn.secondary { color:var(--text); border-color:var(--line); }
+    .btn:hover { transform:translateY(-2px); }
+    section { padding:82px 0; border-top:1px solid var(--line); }
+    .section-head { margin-bottom:34px; }
+    .section-head h2 { font-size:clamp(2rem,4vw,3.1rem); letter-spacing:-.04em; margin:8px 0; }
+    .section-head p { color:var(--muted); max-width:650px; margin:0; }
+    .about-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:24px; }
+    .card { background:linear-gradient(145deg, var(--panel2), var(--panel)); border:1px solid var(--line); border-radius:22px; padding:28px; }
+    .card p { color:var(--muted); margin:0; }
+    .facts { display:grid; gap:14px; }
+    .fact { padding:18px 0; border-bottom:1px solid var(--line); }
+    .fact:last-child { border:0; }
+    .fact small { display:block; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; font-size:.68rem; }
+    .fact strong { display:block; margin-top:4px; font-size:1.05rem; }
+    .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .tile { min-height:210px; }
+    .tile .number { color:var(--gold); font-size:.8rem; letter-spacing:.12em; font-weight:800; }
+    .tile h3 { margin:18px 0 8px; font-size:1.25rem; }
+    .tile p { color:var(--muted); margin:0; font-size:.95rem; }
+    .note { border-left:2px solid var(--gold); padding:8px 0 8px 18px; color:var(--muted); }
+    .contact-box { display:flex; justify-content:space-between; align-items:center; gap:30px; flex-wrap:wrap; }
+    .contact-box h2 { font-size:clamp(2rem,4vw,3rem); line-height:1.1; margin:8px 0; }
+    footer { padding:28px 0; color:var(--muted); font-size:.85rem; }
+    footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    @media (max-width:760px) {
+      .navlinks { display:none; position:absolute; top:76px; left:0; right:0; padding:18px 22px 24px; background:#10141d; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+      .navlinks.open { display:flex; }
+      .menu { display:block; }
+      .hero { min-height:590px; padding:76px 0; }
+      .about-grid, .tiles { grid-template-columns:1fr; }
+      section { padding:65px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">DBO<span>.</span></a>
+      <button class="menu" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#about">About</a><a href="#interests">What I do</a><a href="#journey">My journey</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" style="border:0">
+      <div class="wrap">
+        <div class="eyebrow">Official personal website</div>
+        <h1>David Bada<br><span>Oluwajuwonlo.</span></h1>
+        <p class="lead">A computer science student, emerging model for local brands, and creative thinker — interested in technology, fashion, graphic design, video editing, and the possibilities of building things online.</p>
+        <div class="actions">
+          <a class="btn primary" href="#about">Get to know me</a>
+          <a class="btn secondary" href="#interests">Explore my interests</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">A little introduction</div>
+          <h2>About me</h2>
+          <p>Curious by nature. Creative by interest. Always learning.</p>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <p>I'm David Bada Oluwajuwonlo, a computer science student at Caleb University. I'm interested in how technology works and how creative ideas can become digital experiences. Alongside my studies, I do some modelling for local brands, gaining experience in front of the camera and exploring fashion and creative expression. I also enjoy design, editing, online content, and the wider world of computing.</p>
+            <br>
+            <p>This website is my little corner of the internet — a place to introduce myself, share what I'm working on, and document the things I learn along the way.</p>
+          </div>
+          <div class="card facts">
+            <div class="fact"><small>Field of study</small><strong>Computer Science</strong></div>
+            <div class="fact"><small>Creative interests</small><strong>Graphic design & video editing</strong></div>
+            <div class="fact"><small>Modelling</small><strong>Emerging model for local brands</strong></div>
+            <div class="fact"><small>Based in</small><strong>Nigeria</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Things that interest me</div>
+          <h2>What I'm into</h2>
+          <p>A mix of technology and creativity, with plenty more to explore.</p>
+        </div>
+        <div class="tiles">
+          <article class="card tile"><div class="number">01 / TECHNOLOGY</div><h3>Computer Science</h3><p>Learning the foundations of computing, programming, networks, and cybersecurity — one concept at a time.</p></article>
+          <article class="card tile"><div class="number">02 / DESIGN</div><h3>Graphic Design</h3><p>Exploring visual ideas, layouts, branding, and ways to communicate through design.</p></article>
+          <article class="card tile"><div class="number">03 / VIDEO</div><h3>Video Editing</h3><p>Interested in editing, storytelling, short-form content, and making videos more engaging.</p></article>
+          <article class="card tile"><div class="number">04 / MODELLING</div><h3>Brand Modelling</h3><p>Building experience as an emerging model, working with local brands and taking part in creative shoots and promotions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Always in progress</div>
+          <h2>My journey</h2>
+          <p>This is where the next chapters will go.</p>
+        </div>
+        <div class="card">
+          <p class="note">I'm building my knowledge in computer science while developing my creative interests. As I complete projects, learn new skills, and reach milestones, I'll add them here.</p>
+          <div class="tiles" style="margin-top:22px">
+            <div><div class="number">NEXT UP</div><h3>Projects</h3><p>Personal and academic projects will be featured here.</p></div>
+            <div><div class="number">IN DEVELOPMENT</div><h3>Skills</h3><p>A growing record of tools and concepts I'm learning.</p></div>
+            <div><div class="number">COMING SOON</div><h3>Milestones</h3><p>Achievements and meaningful updates along the way.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="card contact-box">
+          <div>
+            <div class="eyebrow">Say hello</div>
+            <h2>Let's connect.</h2>
+            <p style="color:var(--muted);max-width:520px">Have a project, creative idea, or opportunity to share? I'd be glad to hear from you.</p>
+          </div>
+          <a class="btn primary" href="mailto:davidbada2010@gmail.com">Email me</a>
+        </div>
+        <p style="color:var(--muted);font-size:.82rem;margin-top:14px">Contact: davidbada2010@gmail.com</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© <span id="year"></span> David Bada Oluwajuwonlo</span><span>Personal website · Made to grow</span></div></footer>
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
